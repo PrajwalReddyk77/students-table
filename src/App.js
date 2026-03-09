@@ -4,7 +4,10 @@ import StudentTable from "./components/StudentTable";
 
 function App() {
 
-  const [students, setStudents] = useState([]);
+  const [students, setStudents] = useState([
+  { id: 1, name: "John", email: "john@test.com", age: 20 },
+  { id: 2, name: "Sara", email: "sara@test.com", age: 22 }
+]);
   const [editStudent, setEditStudent] = useState(null);
   const [loading, setLoading] = useState(true);
 
