@@ -1,31 +1,9 @@
 import React from "react";
-import * as XLSX from "xlsx";
-import { saveAs } from "file-saver";
 
 function StudentTable({ students, deleteStudent, setEditStudent }) {
-
-  const downloadExcel = () => {
-    const worksheet = XLSX.utils.json_to_sheet(students);
-    const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Students");
-
-    const excelBuffer = XLSX.write(workbook, {
-      bookType: "xlsx",
-      type: "array",
-    });
-
-    const data = new Blob([excelBuffer], {
-      type: "application/octet-stream",
-    });
-
-    saveAs(data, "students.xlsx");
-  };
-
   return (
     <div>
-      <button onClick={downloadExcel}>Download Excel</button>
-
-      <table border="1">
+      <table border="1" cellPadding="10">
         <thead>
           <tr>
             <th>Name</th>
@@ -41,6 +19,7 @@ function StudentTable({ students, deleteStudent, setEditStudent }) {
               <td>{s.name}</td>
               <td>{s.email}</td>
               <td>{s.age}</td>
+
               <td>
                 <button onClick={() => setEditStudent(s)}>Edit</button>
                 <button onClick={() => deleteStudent(s.id)}>Delete</button>
@@ -48,6 +27,7 @@ function StudentTable({ students, deleteStudent, setEditStudent }) {
             </tr>
           ))}
         </tbody>
+
       </table>
     </div>
   );
