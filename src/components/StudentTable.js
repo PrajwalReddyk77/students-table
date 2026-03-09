@@ -19,7 +19,6 @@ function StudentTable({ students, deleteStudent, setEditStudent }) {
               <td>{s.name}</td>
               <td>{s.email}</td>
               <td>{s.age}</td>
-
               <td>
                 <button onClick={() => setEditStudent(s)}>Edit</button>
                 <button onClick={() => deleteStudent(s.id)}>Delete</button>
